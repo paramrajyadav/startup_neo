@@ -148,13 +148,13 @@ export function ContactPage({ preselected }: ContactPageProps) {
 
   return (
     <div className="bg-[#FAFAFA]">
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <p className="text-sm font-medium text-[#1D4ED8] mb-3">Contact</p>
-          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(2.25rem,4vw,3.5rem)] max-w-3xl">
+          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(1.9rem,4vw,3.5rem)] max-w-3xl">
             Schedule a discovery call with our engineering team
           </h1>
-          <p className="mt-5 text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
+          <p className="mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
             Tell us about your call volume, language requirements, or document
             backlog. We respond within one business day with proposed times and
             a sandbox scoping checklist.
@@ -162,10 +162,10 @@ export function ContactPage({ preselected }: ContactPageProps) {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section className="py-12 sm:py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Form card */}
-          <div className="lg:col-span-7 bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-10">
+          <div className="lg:col-span-7 bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-10">
             {submitted ? (
               <div className="py-8">
                 <CheckCircle2
@@ -249,7 +249,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                         }
                       }}
                       placeholder="Alex Morgan"
-                      className={`w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border rounded-lg ${
+                      className={`w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border rounded-lg ${
                         errors.name ? 'border-red-600' : 'border-[#D0D5DD]'
                       }`}
                     />
@@ -281,7 +281,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                         }
                       }}
                       placeholder="alex@company.com"
-                      className={`w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border rounded-lg ${
+                      className={`w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border rounded-lg ${
                         errors.email ? 'border-red-600' : 'border-[#D0D5DD]'
                       }`}
                     />
@@ -315,7 +315,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                         }
                       }}
                       placeholder="Northstar Freight"
-                      className={`w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border rounded-lg ${
+                      className={`w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border rounded-lg ${
                         errors.company ? 'border-red-600' : 'border-[#D0D5DD]'
                       }`}
                     />
@@ -341,7 +341,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                         setForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="+1 (415) 555-0194"
-                      className="w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg"
                     />
                   </div>
                 </div>
@@ -358,7 +358,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                       return (
                         <label
                           key={option}
-                          className={`flex items-center gap-2.5 px-3.5 py-2.5 text-sm border rounded-lg cursor-pointer transition-colors ${
+                          className={`flex items-center gap-2.5 px-3.5 py-3 sm:py-2.5 min-h-[44px] text-sm border rounded-lg cursor-pointer transition-colors ${
                             checked
                               ? 'border-[#1D4ED8] bg-[#1D4ED8]/[0.04] text-[#0F1419]'
                               : 'border-[#E4E7EC] text-[#475467] hover:border-[#D0D5DD]'
@@ -397,7 +397,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                       setForm((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Share approximate monthly volume, target languages, or existing CRM/ERP tools."
-                    className="w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg resize-y"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg resize-y"
                   />
                 </div>
 
@@ -417,7 +417,7 @@ export function ContactPage({ preselected }: ContactPageProps) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 text-sm font-medium text-white rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                       isSubmitting
                         ? 'bg-[#1D4ED8]/70 cursor-not-allowed'
                         : 'bg-[#1D4ED8] hover:bg-[#1E40AF] cursor-pointer'

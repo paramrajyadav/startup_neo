@@ -39,7 +39,7 @@ export default function App() {
   }, [route]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#0F1419] flex flex-col">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#0F1419] flex flex-col overflow-x-clip">
       <Navbar currentRoute={route} onNavigate={navigateTo} />
 
       <main className="flex-1">

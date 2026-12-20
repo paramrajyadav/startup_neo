@@ -76,7 +76,7 @@ export function DocumentPreview() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E7EC]">
       {/* Visual source document column */}
-      <div className="lg:col-span-5 p-6 sm:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6">
+      <div className="lg:col-span-5 p-4 sm:p-6 lg:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6">
         <div>
           <div className="flex flex-wrap gap-1.5 mb-5">
             {DOCUMENT_SAMPLES.map((doc) => (
@@ -87,7 +87,7 @@ export function DocumentPreview() {
                   setSampleId(doc.id);
                   setCopied(false);
                 }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   sampleId === doc.id
                     ? 'bg-[#1D4ED8] text-white'
                     : 'bg-white text-[#475467] border border-[#E4E7EC] hover:border-[#D0D5DD] hover:text-[#0F1419]'
@@ -143,7 +143,7 @@ export function DocumentPreview() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <span className="text-xs text-[#667085]">
             {sample.pages} · Parsed in {sample.processingTime}
           </span>
@@ -162,7 +162,7 @@ export function DocumentPreview() {
       </div>
 
       {/* Extracted structured data column */}
-      <div className="lg:col-span-7 p-6 sm:p-8 bg-white flex flex-col justify-between gap-6">
+      <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 bg-white flex flex-col justify-between gap-6 min-w-0">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E4E7EC]">
             <div>
@@ -193,7 +193,7 @@ export function DocumentPreview() {
 
           {format === 'table' && (
             <div className="overflow-x-auto mt-2">
-              <table className="w-full text-sm border-collapse">
+              <table className="w-full min-w-[340px] text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-[#E4E7EC] text-left text-xs text-[#667085]">
                     <th className="py-2.5 pr-4 font-medium">Field</th>
@@ -221,13 +221,13 @@ export function DocumentPreview() {
           )}
 
           {format === 'json' && (
-            <pre className="mt-4 p-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg font-mono text-xs leading-relaxed text-[#0F1419] overflow-x-auto">
+            <pre className="mt-4 p-3.5 sm:p-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg font-mono text-[11px] sm:text-xs leading-relaxed text-[#0F1419] max-w-full overflow-x-auto">
               {jsonString}
             </pre>
           )}
 
           {format === 'csv' && (
-            <pre className="mt-4 p-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg font-mono text-xs leading-relaxed text-[#0F1419] overflow-x-auto">
+            <pre className="mt-4 p-3.5 sm:p-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg font-mono text-[11px] sm:text-xs leading-relaxed text-[#0F1419] max-w-full overflow-x-auto">
               {csvString}
             </pre>
           )}
@@ -237,7 +237,7 @@ export function DocumentPreview() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#0F1419] bg-[#F2F4F7] hover:bg-[#E4E7EC] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-medium text-[#0F1419] bg-[#F2F4F7] hover:bg-[#E4E7EC] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             {copied ? (
               <>
@@ -254,7 +254,7 @@ export function DocumentPreview() {
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             Download {format === 'csv' ? 'CSV' : 'JSON'}

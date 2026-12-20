@@ -14,15 +14,15 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
   return (
     <div className="bg-[#FAFAFA]">
       {/* Page header */}
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <p className="text-sm font-medium text-[#1D4ED8] mb-3">
             Solutions overview
           </p>
-          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(2.25rem,4vw,3.5rem)] max-w-3xl">
+          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(1.9rem,4vw,3.5rem)] max-w-3xl">
             Four applied AI practices built for real business workflows
           </h1>
-          <p className="mt-5 text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
+          <p className="mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
             Start with one focused problem—multilingual dubbing, live call
             triage, lead qualification, or invoice intake—and integrate it
             directly with the telephony, CRM, and ERP systems your team already
@@ -32,8 +32,8 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       </section>
 
       {/* Detailed alternating solution list */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 space-y-12">
+      <section className="py-12 sm:py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-12">
           {SOLUTIONS.map((solution, idx) => {
             const detail = SOLUTION_DETAILS[solution.id];
             const reverse = idx % 2 === 1;
@@ -56,12 +56,12 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
                 </div>
 
                 <div
-                  className={`lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between ${
+                  className={`lg:col-span-6 p-5 sm:p-7 lg:p-10 flex flex-col justify-between ${
                     reverse ? 'lg:order-1' : ''
                   }`}
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-[#667085] mb-3">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-3">
                       <span className="font-mono tabular-nums">{solution.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{solution.category}</span>
@@ -77,13 +77,13 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
                       {detail.overview}
                     </p>
 
-                    <div className="mt-6 pt-5 border-t border-[#E4E7EC] grid grid-cols-3 gap-4">
+                    <div className="mt-6 pt-5 border-t border-[#E4E7EC] grid grid-cols-3 gap-3 sm:gap-4">
                       {detail.stats.map((stat) => (
                         <div key={stat.label}>
-                          <p className="font-mono text-lg sm:text-xl font-medium text-[#0F1419] tabular-nums">
+                          <p className="font-mono text-base sm:text-xl font-medium text-[#0F1419] tabular-nums leading-tight">
                             {stat.value}
                           </p>
-                          <p className="text-xs text-[#667085] mt-0.5">
+                          <p className="text-[11px] sm:text-xs text-[#667085] mt-1 leading-snug">
                             {stat.label}
                           </p>
                         </div>
@@ -123,11 +123,11 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
                     )}
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5">
                     <button
                       type="button"
                       onClick={() => openDetail(solution.id)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-5 py-3 sm:py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                     >
                       View full details
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -138,7 +138,7 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
                       onClick={() =>
                         onNavigate({ page: 'contact', preselected: solution.id })
                       }
-                      className="text-sm font-medium text-[#0F1419] hover:text-[#1D4ED8] underline-offset-4 hover:underline transition-colors whitespace-nowrap cursor-pointer"
+                      className="py-2 sm:py-0 text-sm font-medium text-[#0F1419] hover:text-[#1D4ED8] underline-offset-4 hover:underline transition-colors whitespace-nowrap cursor-pointer text-center"
                     >
                       Request scoping call
                     </button>
@@ -151,15 +151,18 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       </section>
 
       {/* Side-by-side comparison matrix */}
-      <section className="py-16 lg:py-24 border-t border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-10">
+      <section className="py-12 sm:py-16 lg:py-24 border-t border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="max-w-2xl mb-6 sm:mb-10">
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F1419]">
               Deployment comparison
             </h2>
             <p className="mt-2 text-sm text-[#475467]">
               Typical rollout timelines, supported input channels, and usage
               pricing units across all four practices.
+            </p>
+            <p className="mt-2 text-xs text-[#667085] md:hidden">
+              Swipe horizontally to compare all columns →
             </p>
           </div>
 

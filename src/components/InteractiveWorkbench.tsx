@@ -34,10 +34,10 @@ export function InteractiveWorkbench({
   return (
     <section
       id="previews"
-      className="py-20 lg:py-28 border-t border-[#E4E7EC] bg-[#FAFAFA]"
+      className="py-14 sm:py-20 lg:py-28 border-t border-[#E4E7EC] bg-[#FAFAFA]"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-xl">
             <p className="text-sm font-medium text-[#1D4ED8] mb-3">
               Interactive previews
@@ -55,7 +55,7 @@ export function InteractiveWorkbench({
           <div
             role="tablist"
             aria-label="Solution preview switcher"
-            className="inline-flex flex-wrap gap-1 p-1 bg-[#E4E7EC]/60 rounded-lg self-start lg:self-auto"
+            className="grid grid-cols-2 w-full sm:inline-flex sm:w-auto sm:flex-wrap gap-1 p-1 bg-[#E4E7EC]/60 rounded-lg"
           >
             {PREVIEW_TABS.map((tab, idx) => {
               const isActive = activeTab === tab.id;
@@ -70,7 +70,7 @@ export function InteractiveWorkbench({
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => onTabChange(tab.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-colors text-center leading-tight cursor-pointer ${
                     isActive
                       ? 'bg-white text-[#0F1419] shadow-xs'
                       : 'text-[#475467] hover:text-[#0F1419]'

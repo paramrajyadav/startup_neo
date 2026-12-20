@@ -8,10 +8,10 @@ export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#E4E7EC] bg-white py-14">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E4E7EC]">
-          <div className="md:col-span-5">
+    <footer className="border-t border-[#E4E7EC] bg-white py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-[#E4E7EC]">
+          <div className="sm:col-span-2 md:col-span-5">
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
@@ -28,16 +28,16 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5 text-sm">
-            <p className="font-medium text-[#0F1419] mb-3">Solutions</p>
-            <ul className="space-y-2 text-[#475467]">
+          <div className="md:col-span-3 space-y-2 text-sm">
+            <p className="font-medium text-[#0F1419] mb-2">Solutions</p>
+            <ul className="space-y-1 text-[#475467]">
               <li>
                 <button
                   type="button"
                   onClick={() =>
                     onNavigate({ page: 'solution-detail', solutionId: 'dubbing' })
                   }
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Voice Dubbing
                 </button>
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       solutionId: 'call-center',
                     })
                   }
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Call Center Solutions
                 </button>
@@ -65,7 +65,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       solutionId: 'sales-agent',
                     })
                   }
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Sales Agents
                 </button>
@@ -79,7 +79,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       solutionId: 'documents',
                     })
                   }
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Document Processing
                 </button>
@@ -87,14 +87,14 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-2.5 text-sm">
-            <p className="font-medium text-[#0F1419] mb-3">Company</p>
-            <ul className="space-y-2 text-[#475467]">
+          <div className="md:col-span-2 space-y-2 text-sm">
+            <p className="font-medium text-[#0F1419] mb-2">Company</p>
+            <ul className="space-y-1 text-[#475467]">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'solutions' })}
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   All Solutions
                 </button>
@@ -103,7 +103,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'case-studies' })}
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Case Studies
                 </button>
@@ -112,7 +112,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'about' })}
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   About & Process
                 </button>
@@ -121,7 +121,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'contact' })}
-                  className="hover:text-[#0F1419] transition-colors cursor-pointer"
+                  className="py-1 hover:text-[#0F1419] transition-colors cursor-pointer"
                 >
                   Contact
                 </button>

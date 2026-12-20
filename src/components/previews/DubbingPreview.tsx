@@ -127,7 +127,7 @@ export function DubbingPreview() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E7EC]">
       {/* Controls column */}
-      <div className="lg:col-span-4 p-6 sm:p-8 space-y-6 bg-[#FAFAFA]">
+      <div className="lg:col-span-4 p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 bg-[#FAFAFA]">
         <div>
           <label
             htmlFor="dub-clip-select"
@@ -139,7 +139,7 @@ export function DubbingPreview() {
             id="dub-clip-select"
             value={clipId}
             onChange={(e) => handleClipChange(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg"
+            className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#0F1419] bg-white border border-[#D0D5DD] rounded-lg"
           >
             {DUBBING_CLIPS.map((clip) => (
               <option key={clip.id} value={clip.id}>
@@ -162,7 +162,7 @@ export function DubbingPreview() {
                 key={lang.code}
                 type="button"
                 onClick={() => handleLangChange(lang.code)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   langCode === lang.code
                     ? 'bg-[#1D4ED8] text-white'
                     : 'bg-white text-[#475467] border border-[#E4E7EC] hover:border-[#D0D5DD] hover:text-[#0F1419]'
@@ -174,8 +174,8 @@ export function DubbingPreview() {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#E4E7EC] space-y-3">
-          <label className="flex items-center justify-between gap-4 text-sm text-[#0F1419] cursor-pointer">
+        <div className="pt-4 border-t border-[#E4E7EC] space-y-2">
+          <label className="flex items-center justify-between gap-4 py-1 text-sm text-[#0F1419] cursor-pointer">
             <span>Preserve speaker timbre</span>
             <input
               type="checkbox"
@@ -184,7 +184,7 @@ export function DubbingPreview() {
               className="w-4 h-4 accent-[#1D4ED8] rounded"
             />
           </label>
-          <label className="flex items-center justify-between gap-4 text-sm text-[#0F1419] cursor-pointer">
+          <label className="flex items-center justify-between gap-4 py-1 text-sm text-[#0F1419] cursor-pointer">
             <span>Show synced subtitles</span>
             <input
               type="checkbox"
@@ -197,7 +197,7 @@ export function DubbingPreview() {
       </div>
 
       {/* Player & transcript column */}
-      <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-8 bg-white">
+      <div className="lg:col-span-8 p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-6 sm:gap-8 bg-white">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
@@ -234,9 +234,9 @@ export function DubbingPreview() {
           )}
 
           {/* Interactive waveform timeline */}
-          <div className="py-5 px-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg">
+          <div className="py-4 sm:py-5 px-3 sm:px-4 bg-[#FAFAFA] border border-[#E4E7EC] rounded-lg">
             <div
-              className="h-20 flex items-center justify-between gap-1 cursor-pointer"
+              className="h-16 sm:h-20 flex items-center justify-between gap-0.5 sm:gap-1 cursor-pointer touch-pan-y"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));

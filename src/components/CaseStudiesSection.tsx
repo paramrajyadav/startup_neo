@@ -9,10 +9,10 @@ export function CaseStudiesSection({ onViewAll }: CaseStudiesSectionProps) {
   return (
     <section
       id="case-studies"
-      className="py-20 lg:py-28 border-t border-[#E4E7EC] bg-white"
+      className="py-14 sm:py-20 lg:py-28 border-t border-[#E4E7EC] bg-white"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#1D4ED8] mb-3">
               Client outcomes
@@ -40,10 +40,10 @@ export function CaseStudiesSection({ onViewAll }: CaseStudiesSectionProps) {
           {CASE_STUDIES.map((study) => (
             <article
               key={study.id}
-              className="flex flex-col justify-between p-7 bg-[#FAFAFA] border border-[#E4E7EC] rounded-xl"
+              className="flex flex-col justify-between p-5 sm:p-7 bg-[#FAFAFA] border border-[#E4E7EC] rounded-xl"
             >
               <div>
-                <div className="flex items-center gap-2 text-xs text-[#667085] mb-5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-4 sm:mb-5">
                   <span className="font-medium text-[#0F1419]">
                     {study.company}
                   </span>

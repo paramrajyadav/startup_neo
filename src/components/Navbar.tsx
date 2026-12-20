@@ -44,12 +44,12 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAFAFA]/95 backdrop-blur-sm border-b border-[#E4E7EC]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
           onClick={() => go({ page: 'home' })}
-          className="font-display text-xl font-bold tracking-tight text-[#0F1419] whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#0F1419] whitespace-nowrap shrink-0 cursor-pointer"
         >
           Illimite Pvt Ltd
         </button>
@@ -98,7 +98,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E4E7EC] text-[#0F1419] bg-white hover:bg-[#F2F4F7] transition-colors shrink-0 cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E4E7EC] text-[#0F1419] bg-white hover:bg-[#F2F4F7] transition-colors shrink-0 cursor-pointer"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -106,8 +106,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-[#E4E7EC] bg-white px-6 py-5 space-y-4">
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-3">
+        <div className="md:hidden border-t border-[#E4E7EC] bg-white px-4 sm:px-6 py-4 space-y-4 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.page);
               return (
@@ -116,8 +116,10 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   type="button"
                   onClick={() => go({ page: item.page })}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-left text-base font-medium py-1 transition-colors cursor-pointer ${
-                    active ? 'text-[#1D4ED8]' : 'text-[#0F1419] hover:text-[#1D4ED8]'
+                  className={`text-left text-base font-medium py-3 px-2 rounded-lg transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[#1D4ED8] bg-[#1D4ED8]/[0.06]'
+                      : 'text-[#0F1419] hover:text-[#1D4ED8] hover:bg-[#F2F4F7]'
                   }`}
                 >
                   {item.label}
@@ -128,7 +130,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => go({ page: 'contact' })}
-            className="w-full py-3 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
+            className="w-full py-3.5 px-4 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors cursor-pointer"
           >
             Book Consultation
           </button>

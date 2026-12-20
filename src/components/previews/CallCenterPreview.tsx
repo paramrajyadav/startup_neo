@@ -84,11 +84,11 @@ export function CallCenterPreview({
   return (
     <div className="bg-white">
       {/* Top dual-module bar */}
-      <div className="px-6 sm:px-8 py-4 border-b border-[#E4E7EC] bg-[#FAFAFA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="px-4 sm:px-6 lg:px-8 py-4 border-b border-[#E4E7EC] bg-[#FAFAFA] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div
           role="tablist"
           aria-label="Call center module switcher"
-          className="inline-flex p-1 bg-[#E4E7EC]/70 rounded-lg self-start"
+          className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1 bg-[#E4E7EC]/70 rounded-lg gap-1 sm:gap-0"
         >
           <button
             id="cc-tab-training"
@@ -105,7 +105,7 @@ export function CallCenterPreview({
                 document.getElementById('cc-tab-assessment')?.focus();
               }
             }}
-            className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors text-center cursor-pointer ${
               mode === 'training'
                 ? 'bg-white text-[#0F1419] shadow-xs'
                 : 'text-[#475467] hover:text-[#0F1419]'
@@ -128,7 +128,7 @@ export function CallCenterPreview({
                 document.getElementById('cc-tab-training')?.focus();
               }
             }}
-            className={`px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 sm:py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors text-center cursor-pointer ${
               mode === 'assessment'
                 ? 'bg-white text-[#0F1419] shadow-xs'
                 : 'text-[#475467] hover:text-[#0F1419]'
@@ -153,7 +153,7 @@ export function CallCenterPreview({
           aria-labelledby="cc-tab-training"
           className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E7EC]"
         >
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E4E7EC]">
                 <div className="flex flex-wrap gap-1.5">
@@ -162,7 +162,7 @@ export function CallCenterPreview({
                       key={item.id}
                       type="button"
                       onClick={() => handleScenarioChange(item.id)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors text-left cursor-pointer ${
                         scenarioId === item.id
                           ? 'bg-[#1D4ED8] text-white'
                           : 'bg-[#F2F4F7] text-[#475467] hover:text-[#0F1419]'
@@ -236,7 +236,7 @@ export function CallCenterPreview({
             )}
           </div>
 
-          <div className="lg:col-span-5 p-6 sm:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 p-4 sm:p-6 lg:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6">
             {selectedOption ? (
               <div className="space-y-6">
                 <div className="pb-4 border-b border-[#E4E7EC]">
@@ -312,7 +312,7 @@ export function CallCenterPreview({
           className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E7EC]"
         >
           {/* Recorded call transcript */}
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E4E7EC]">
                 <div className="flex flex-wrap gap-1.5">
@@ -321,7 +321,7 @@ export function CallCenterPreview({
                       key={item.id}
                       type="button"
                       onClick={() => handleAuditChange(item.id)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors text-left cursor-pointer ${
                         auditId === item.id
                           ? 'bg-[#1D4ED8] text-white'
                           : 'bg-[#F2F4F7] text-[#475467] hover:text-[#0F1419]'
@@ -379,7 +379,7 @@ export function CallCenterPreview({
           </div>
 
           {/* SOP Compliance Checklist / JSON */}
-          <div className="lg:col-span-6 p-6 sm:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-[#FAFAFA] flex flex-col justify-between gap-6 min-w-0">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E4E7EC]">
                 <div>
@@ -510,7 +510,7 @@ export function CallCenterPreview({
                   </div>
                 </>
               ) : (
-                <pre className="mt-4 p-4 bg-white border border-[#E4E7EC] rounded-lg font-mono text-xs leading-relaxed text-[#0F1419] overflow-x-auto">
+                <pre className="mt-4 p-3.5 sm:p-4 bg-white border border-[#E4E7EC] rounded-lg font-mono text-[11px] sm:text-xs leading-relaxed text-[#0F1419] max-w-full overflow-x-auto">
                   {auditJson}
                 </pre>
               )}

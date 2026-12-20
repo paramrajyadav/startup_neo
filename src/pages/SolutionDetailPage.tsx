@@ -52,11 +52,11 @@ export function SolutionDetailPage({
   return (
     <div className="bg-[#FAFAFA]">
       {/* Breadcrumb + Dedicated Hero */}
-      <section className="pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <section className="pt-8 pb-10 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-20 border-b border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs text-[#667085] mb-8"
+            className="flex flex-wrap items-center gap-2 text-xs text-[#667085] mb-6 sm:mb-8"
           >
             <button
               type="button"
@@ -71,7 +71,7 @@ export function SolutionDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="flex items-center gap-2 text-xs text-[#667085] mb-4">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-4">
                 <span className="font-mono tabular-nums">{solution.index}</span>
                 <span aria-hidden="true">·</span>
                 <span>{solution.category}</span>
@@ -79,28 +79,28 @@ export function SolutionDetailPage({
                 <span>{detail.deploymentTime} rollout</span>
               </div>
 
-              <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(2.15rem,3.6vw,3.25rem)]">
+              <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(1.85rem,3.6vw,3.25rem)]">
                 {detail.leadHeadline}
               </h1>
 
-              <p className="mt-5 text-base leading-[1.65] text-[#475467] max-w-xl">
+              <p className="mt-4 sm:mt-5 text-[15px] sm:text-base leading-[1.65] text-[#475467] max-w-xl">
                 {detail.overview}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5">
                 <button
                   type="button"
                   onClick={() =>
                     onNavigate({ page: 'contact', preselected: solution.id })
                   }
-                  className="px-6 py-3 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-6 py-3.5 sm:py-3 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap cursor-pointer text-center"
                 >
                   Schedule Discovery Call
                 </button>
                 <button
                   type="button"
                   onClick={scrollToPreview}
-                  className="text-sm font-medium text-[#0F1419] hover:text-[#1D4ED8] underline-offset-4 hover:underline transition-colors whitespace-nowrap cursor-pointer"
+                  className="py-2 sm:py-0 text-sm font-medium text-[#0F1419] hover:text-[#1D4ED8] underline-offset-4 hover:underline transition-colors whitespace-nowrap cursor-pointer text-center"
                 >
                   Jump to live preview
                 </button>
@@ -135,9 +135,9 @@ export function SolutionDetailPage({
 
       {/* Dedicated 2-module breakdown for Call Center */}
       {solution.id === 'call-center' && (
-        <section className="py-16 lg:py-20 border-b border-[#E4E7EC] bg-[#FAFAFA]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <div className="max-w-2xl mb-10">
+        <section className="py-12 sm:py-16 lg:py-20 border-b border-[#E4E7EC] bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div className="max-w-2xl mb-8 sm:mb-10">
               <p className="text-sm font-medium text-[#1D4ED8] mb-2">
                 Two dedicated solutions
               </p>
@@ -150,10 +150,10 @@ export function SolutionDetailPage({
               {CALL_CENTER_SUB_SOLUTIONS.map((sub) => (
                 <article
                   key={sub.id}
-                  className="bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-8 flex flex-col justify-between"
+                  className="bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-[#667085] mb-3">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-3">
                       <span className="font-mono tabular-nums">{sub.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{sub.audience}</span>
@@ -204,9 +204,9 @@ export function SolutionDetailPage({
       )}
 
       {/* Capabilities, Integrations, Security */}
-      <section className="py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6 bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-8">
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
+          <div className="lg:col-span-6 bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-8">
             <h2 className="font-display text-xl font-semibold text-[#0F1419] mb-5">
               What is included
             </h2>
@@ -223,7 +223,7 @@ export function SolutionDetailPage({
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-8">
+            <div className="bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-8">
               <h2 className="font-display text-xl font-semibold text-[#0F1419] mb-3">
                 Native integrations
               </h2>
@@ -232,7 +232,7 @@ export function SolutionDetailPage({
               </p>
             </div>
 
-            <div className="bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-8">
+            <div className="bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-8">
               <h2 className="font-display text-xl font-semibold text-[#0F1419] mb-4">
                 Security & governance
               </h2>
@@ -254,10 +254,10 @@ export function SolutionDetailPage({
       {/* Embedded Interactive Preview for this exact solution */}
       <section
         id="detail-preview"
-        className="py-16 lg:py-20 border-t border-[#E4E7EC] bg-white scroll-mt-16"
+        className="py-12 sm:py-16 lg:py-20 border-t border-[#E4E7EC] bg-white scroll-mt-16"
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-xl mb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="max-w-xl mb-6 sm:mb-8">
             <p className="text-sm font-medium text-[#1D4ED8] mb-2">
               Interactive preview
             </p>
@@ -278,8 +278,8 @@ export function SolutionDetailPage({
       </section>
 
       {/* Adjacent solution pagination */}
-      <section className="py-12 border-t border-[#E4E7EC] bg-[#FAFAFA]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="py-10 sm:py-12 border-t border-[#E4E7EC] bg-[#FAFAFA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <button
             type="button"
             onClick={() =>

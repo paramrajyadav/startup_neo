@@ -36,15 +36,15 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
 
   return (
     <div className="bg-[#FAFAFA]">
-      <section className="pt-14 pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <section className="pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16 border-b border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <p className="text-sm font-medium text-[#1D4ED8] mb-3">
             Case studies
           </p>
-          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(2.25rem,4vw,3.5rem)] max-w-3xl">
+          <h1 className="font-display font-bold tracking-[-0.03em] text-[#0F1419] leading-[1.08] text-[clamp(1.9rem,4vw,3.5rem)] max-w-3xl">
             Documented outcomes across logistics, media, and distribution
           </h1>
-          <p className="mt-5 text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
+          <p className="mt-4 sm:mt-5 text-[15px] sm:text-base lg:text-[17px] leading-[1.65] text-[#475467] max-w-2xl">
             Before-and-after measurements recorded during live production
             rollouts over 30 to 90 days.
           </p>
@@ -52,7 +52,7 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
           <div
             role="tablist"
             aria-label="Filter case studies"
-            className="mt-8 inline-flex flex-wrap gap-1 p-1 bg-[#E4E7EC]/60 rounded-lg"
+            className="mt-7 sm:mt-8 grid grid-cols-2 w-full sm:inline-flex sm:w-auto sm:flex-wrap gap-1 p-1 bg-[#E4E7EC]/60 rounded-lg"
           >
             {FILTER_OPTIONS.map((opt, idx) => (
               <button
@@ -65,7 +65,7 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
                 tabIndex={filter === opt.id ? 0 : -1}
                 onClick={() => setFilter(opt.id)}
                 onKeyDown={(e) => handleFilterKeyDown(e, idx)}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-colors text-center leading-tight cursor-pointer ${
                   filter === opt.id
                     ? 'bg-white text-[#0F1419] shadow-xs'
                     : 'text-[#475467] hover:text-[#0F1419]'
@@ -82,19 +82,19 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
         id="case-studies-panel"
         role="tabpanel"
         aria-labelledby={`cs-tab-${filter}`}
-        className="py-16 lg:py-24"
+        className="py-12 sm:py-16 lg:py-24"
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
           {visibleStudies.map((study) => (
             <article
               key={study.id}
-              className="bg-white border border-[#E4E7EC] rounded-xl p-7 sm:p-10"
+              className="bg-white border border-[#E4E7EC] rounded-xl p-5 sm:p-7 lg:p-10"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 {/* Summary side */}
                 <div className="lg:col-span-5 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-xs text-[#667085] mb-4">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-4">
                       <span className="font-medium text-[#0F1419]">
                         {study.company}
                       </span>
@@ -140,7 +140,7 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
                   </div>
 
                   <div className="overflow-x-auto border border-[#E4E7EC] rounded-lg">
-                    <table className="w-full text-left border-collapse text-sm">
+                    <table className="w-full min-w-[420px] text-left border-collapse text-sm">
                       <thead>
                         <tr className="border-b border-[#E4E7EC] bg-[#FAFAFA] text-xs font-medium text-[#667085]">
                           <th className="py-2.5 px-4">Measured metric</th>
@@ -186,8 +186,8 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
       </section>
 
       {/* Bottom CTA band */}
-      <section className="py-16 border-t border-[#E4E7EC] bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="py-12 sm:py-16 border-t border-[#E4E7EC] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F1419]">
               Want to benchmark your own workflow?
@@ -200,7 +200,7 @@ export function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ page: 'contact' })}
-            className="px-6 py-3 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center"
           >
             Schedule Discovery Call
           </button>

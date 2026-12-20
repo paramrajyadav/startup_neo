@@ -14,10 +14,10 @@ export function SolutionsSection({
   return (
     <section
       id="solutions"
-      className="py-20 lg:py-28 border-t border-[#E4E7EC] bg-white"
+      className="py-14 sm:py-20 lg:py-28 border-t border-[#E4E7EC] bg-white"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#1D4ED8] mb-3">
               Core capabilities
@@ -52,7 +52,7 @@ export function SolutionsSection({
             >
               <div
                 className={`overflow-hidden bg-[#F2F4F7] border-b border-[#E4E7EC] ${
-                  solution.wide ? 'aspect-[16/8]' : 'aspect-[4/3]'
+                  solution.wide ? 'aspect-[16/10] sm:aspect-[16/8]' : 'aspect-[4/3]'
                 }`}
               >
                 <ResilientImage
@@ -63,8 +63,8 @@ export function SolutionsSection({
                 />
               </div>
 
-              <div className="flex flex-col flex-1 p-6 sm:p-8">
-                <div className="flex items-center gap-2 text-xs text-[#667085] mb-3">
+              <div className="flex flex-col flex-1 p-5 sm:p-8">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#667085] mb-3">
                   <span className="font-mono tabular-nums">{solution.index}</span>
                   <span aria-hidden="true">·</span>
                   <span>{solution.category}</span>
