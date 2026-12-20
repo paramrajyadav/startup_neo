@@ -1,0 +1,97 @@
+import { useEffect, useState } from 'react';
+import type { SolutionId } from '../data/solutionsData';
+
+export type Route =
+  | { page: 'home' }
+  | { page: 'solutions' }
+  | { page: 'solution-detail'; solutionId: SolutionId }
+  | { page: 'case-studies' }
+  | { page: 'about' }
+  | { page: 'contact'; preselected?: SolutionId };
+
+const VALID_SOLUTIONS: SolutionId[] = [
+  'dubbing',
+  'call-center',
+  'sales-agent',
+  'documents',
+];
+
+export function parseHashRoute(hash: string): Route {
+  const cleaned = hash.replace(/^#/, '').split('?')[0].replace(/\/+$/, '') || '/';
+  const queryPart = hash.includes('?') ? hash.split('?')[1] : '';
+  const params = new URLSearchParams(queryPart);
+
+  if (cleaned === '/' || cleaned === '') {
+    return { page: 'home' };
+  }
+  if (cleaned === '/solutions') {
+    return { page: 'solutions' };
+  }
+  if (cleaned.startsWith('/solutions/')) {
+    const slug = cleaned.replace('/solutions/', '') as SolutionId;
+    if (VALID_SOLUTIONS.includes(slug)) {
+      return { page: 'solution-detail', solutionId: slug };
+    }
+    return { page: 'solutions' };
+  }
+  if (cleaned === '/case-studies') {
+    return { page: 'case-studies' };
+  }
+  if (cleaned === '/about') {
+    return { page: 'about' };
+  }
+  if (cleaned === '/contact') {
+    const rawSolution = params.get('solution') as SolutionId | null;
+    if (rawSolution && VALID_SOLUTIONS.includes(rawSolution)) {
+      return { page: 'contact', preselected: rawSolution };
+    }
+    return { page: 'contact' };
+  }
+  return { page: 'home' };
+}
+
+export function routeToHash(route: Route): string {
+  switch (route.page) {
+    case 'home':
+      return '#/';
+    case 'solutions':
+      return '#/solutions';
+    case 'solution-detail':
+      return `#/solutions/${route.solutionId}`;
+    case 'case-studies':
+      return '#/case-studies';
+    case 'about':
+      return '#/about';
+    case 'contact':
+      return route.preselected
+        ? `#/contact?solution=${route.preselected}`
+        : '#/contact';
+  }
+}
+
+export function navigateTo(route: Route) {
+  const nextHash = routeToHash(route);
+  if (window.location.hash !== nextHash) {
+    window.location.hash = nextHash;
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+export function useHashRoute(): Route {
+  const [route, setRoute] = useState<Route>(() =>
+    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : { page: 'home' }
+  );
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setRoute(parseHashRoute(window.location.hash));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  return route;
+}
