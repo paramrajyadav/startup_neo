@@ -137,6 +137,12 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               hello@illimite.com
             </a>
+            <a
+              href="tel:+919289445629"
+              className="block text-[#475467] hover:text-[#1D4ED8] transition-colors font-mono text-xs sm:text-sm tabular-nums"
+            >
+              +91 92894 45629
+            </a>
             <p className="text-xs text-[#667085] pt-1">SOC 2 Type II · GDPR</p>
           </div>
         </div>

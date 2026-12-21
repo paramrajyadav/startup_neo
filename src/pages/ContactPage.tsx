@@ -450,6 +450,15 @@ export function ContactPage({ preselected }: ContactPageProps) {
                   </a>
                 </div>
                 <div>
+                  <p className="text-xs text-[#667085]">Phone</p>
+                  <a
+                    href="tel:+919289445629"
+                    className="text-[#0F1419] font-medium font-mono tabular-nums hover:text-[#1D4ED8] transition-colors"
+                  >
+                    +91 92894 45629
+                  </a>
+                </div>
+                <div>
                   <p className="text-xs text-[#667085]">Security & Compliance</p>
                   <a
                     href="mailto:security@illimite.com"
