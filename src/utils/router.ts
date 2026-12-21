@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { SolutionId } from '../data/solutionsData';
 
+export type AboutSection = 'principles' | 'process' | 'team' | 'offices';
+export type SolutionDetailTab = 'preview' | 'included';
+
 export type Route =
   | { page: 'home' }
   | { page: 'solutions' }
-  | { page: 'solution-detail'; solutionId: SolutionId }
+  | { page: 'solution-detail'; solutionId: SolutionId; tab?: SolutionDetailTab }
   | { page: 'case-studies' }
-  | { page: 'about' }
+  | { page: 'about'; section?: AboutSection }
   | { page: 'contact'; preselected?: SolutionId };
 
 const VALID_SOLUTIONS: SolutionId[] = [
@@ -15,6 +18,15 @@ const VALID_SOLUTIONS: SolutionId[] = [
   'sales-agent',
   'documents',
 ];
+
+const VALID_ABOUT_SECTIONS: AboutSection[] = [
+  'principles',
+  'process',
+  'team',
+  'offices',
+];
+
+const VALID_DETAIL_TABS: SolutionDetailTab[] = ['preview', 'included'];
 
 export function parseHashRoute(hash: string): Route {
   const cleaned = hash.replace(/^#/, '').split('?')[0].replace(/\/+$/, '') || '/';
@@ -30,6 +42,10 @@ export function parseHashRoute(hash: string): Route {
   if (cleaned.startsWith('/solutions/')) {
     const slug = cleaned.replace('/solutions/', '') as SolutionId;
     if (VALID_SOLUTIONS.includes(slug)) {
+      const rawTab = params.get('tab') as SolutionDetailTab | null;
+      if (rawTab && VALID_DETAIL_TABS.includes(rawTab)) {
+        return { page: 'solution-detail', solutionId: slug, tab: rawTab };
+      }
       return { page: 'solution-detail', solutionId: slug };
     }
     return { page: 'solutions' };
@@ -38,6 +54,10 @@ export function parseHashRoute(hash: string): Route {
     return { page: 'case-studies' };
   }
   if (cleaned === '/about') {
+    const rawSection = params.get('section') as AboutSection | null;
+    if (rawSection && VALID_ABOUT_SECTIONS.includes(rawSection)) {
+      return { page: 'about', section: rawSection };
+    }
     return { page: 'about' };
   }
   if (cleaned === '/contact') {
@@ -57,11 +77,13 @@ export function routeToHash(route: Route): string {
     case 'solutions':
       return '#/solutions';
     case 'solution-detail':
-      return `#/solutions/${route.solutionId}`;
+      return route.tab
+        ? `#/solutions/${route.solutionId}?tab=${route.tab}`
+        : `#/solutions/${route.solutionId}`;
     case 'case-studies':
       return '#/case-studies';
     case 'about':
-      return '#/about';
+      return route.section ? `#/about?section=${route.section}` : '#/about';
     case 'contact':
       return route.preselected
         ? `#/contact?solution=${route.preselected}`

@@ -88,7 +88,7 @@ export function CallCenterPreview({
         <div
           role="tablist"
           aria-label="Call center module switcher"
-          className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto p-1 bg-[#E4E7EC]/70 rounded-lg gap-1 sm:gap-0"
+          className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-[#E4E7EC]/70 rounded-lg gap-1 sm:gap-0"
         >
           <button
             id="cc-tab-training"

@@ -48,13 +48,16 @@ export default function App() {
         {route.page === 'solution-detail' && (
           <SolutionDetailPage
             solutionId={route.solutionId}
+            initialTab={route.tab}
             onNavigate={navigateTo}
           />
         )}
         {route.page === 'case-studies' && (
           <CaseStudiesPage onNavigate={navigateTo} />
         )}
-        {route.page === 'about' && <AboutPage onNavigate={navigateTo} />}
+        {route.page === 'about' && (
+          <AboutPage initialSection={route.section} onNavigate={navigateTo} />
+        )}
         {route.page === 'contact' && (
           <ContactPage preselected={route.preselected} />
         )}
